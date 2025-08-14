@@ -1,0 +1,98 @@
+/*
+ * Global styling for the market dashboard. The layout mimics a professional
+ * financial television broadcast: four mini charts arranged in a two-by-two grid
+ * and a market overview panel on the right.
+ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Inter', sans-serif;
+  overflow: hidden;
+}
+
+body {
+  /* Dark gradient background with deep reds fading into black */
+  background: linear-gradient(90deg, #1a0203 0%, #2d0b0d 25%, #0b0c14 100%);
+  color: #f1f5f9;
+}
+
+/* Dashboard container splits the viewport into the chart grid and watchlist */
+.dashboard {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* 2x2 grid for mini charts */
+.charts-grid {
+  flex: 3;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 4px;
+  padding: 8px;
+  /* Thin red separators like the reference */
+  background-color: #58090c;
+}
+
+.chart-cell {
+  position: relative;
+  background-color: #0f121b;
+  border: 2px solid #58090c;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+/* Watchlist panel on the right */
+.watchlist {
+  flex: 1;
+  background: linear-gradient(to bottom, #4a0a0d 0%, #2e0712 50%, #0d0510 100%);
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  border-left: 2px solid #58090c;
+  overflow: hidden;
+}
+
+/* New horizontal title above the widget (compact, no big gap) */
+.watchlist-title {
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #e2e8f0;
+  margin: 0 0 6px 0;
+  padding: 4px 0;
+  border-bottom: 1px solid #58090c;
+}
+
+/* Container for the TradingView market overview widget */
+.watchlist-widget {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .dashboard {
+    flex-direction: column;
+  }
+  .charts-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(4, 1fr);
+  }
+  .watchlist {
+    flex: none;
+    height: 300px;
+  }
+  .watchlist-title {
+    font-size: 0.9rem;
+  }
+}
